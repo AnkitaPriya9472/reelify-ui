@@ -6,3 +6,18 @@ mat-sidenav-container{
 mat-sidenav {
     width: 200px;
 }
+
+.brand {
+  font-family: cursive;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.tagline {
+  font-size: 0.75rem;
+  margin-left: 1rem;
+  opacity: 0.75;
+  font-style: italic;
+  letter-spacing: 1px;
+}

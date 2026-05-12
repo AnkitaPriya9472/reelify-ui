@@ -1,0 +1,32 @@
+<div class="upload-container">
+  <h1 class="upload-title">Drop the video</h1>
+
+  <mat-form-field appearance="outline">
+    <mat-label>No cap title goes here.</mat-label>
+    <input matInput type="text" placeholder="Enter title" (input)="onTitleChange($event)" />
+  </mat-form-field>
+
+  <br />
+
+  <button mat-stroked-button (click)="fileInput.click()">
+    📁 Choose Video
+  </button>
+  <input #fileInput type="file" accept="video/*" (change)="onFileSelected($event)" hidden />
+  <span class="file-name">{{ selectedFile?.name || 'No file chosen' }}</span>
+
+  <br /><br />
+
+  <button mat-raised-button color="primary" [disabled]="uploading" (click)="uploadVideo()">Upload</button>
+
+  @if (uploading) {
+  <div class="facts-box">
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    <p>⏳ Uploading your video to the cloud...</p>
+    <p class="spill-tea"><strong>Here's the tea </strong> {{ currentFact }}</p>
+  </div>
+  }
+
+  @if (uploadDone) {
+  <p>✅ Upload Complete!</p>
+  }
+</div>
