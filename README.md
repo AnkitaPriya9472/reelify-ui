@@ -1,6 +1,18 @@
 # ReelifyUi
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+install npm install hls.js
+ng add @angular/material
+
+┌─────────────┬────────────────────────────┐
+│             │                            │
+│  SIDEBAR    │   MAIN CONTENT             │
+│             │                            │
+│ 🎬 Upload   │  [Video] [Video] [Video]   │
+│ 📺 Videos   │  [Video] [Video] [Video]   │
+│ ▶ Player   │                            │
+│             │                            │
+└─────────────┴────────────────────────────┘
 
 ## Development server
 
