@@ -1,12 +1,15 @@
-import { Component } from '@angular/core';
-import { CommonModule } from "@angular/common";
-import { Video } from '../video';
+import { Component, ChangeDetectorRef } from '@angular/core';
+import { VideoService } from '../video.service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
   selector: 'app-upload',
-  imports: [CommonModule],
-  templateUrl: './upload.html',
-  styleUrl: './upload.css',
+  imports: [MatButtonModule, MatInputModule, MatFormFieldModule,MatProgressBarModule],
+  templateUrl: './upload.component.html',
+  styleUrl: './upload.component.css',
 })
 export class Upload {
 
@@ -30,15 +33,14 @@ export class Upload {
     "MinIO — the storage you are using — can handle 325 GiB/s read speed."
   ];
 
-  constructor(private videoService: Video) {}
+  constructor(private videoService: VideoService, private cdr: ChangeDetectorRef) {}
 
   private startFacts() {
-    // show first fact immediately
     this.currentFact = this.facts[Math.floor(Math.random() * this.facts.length)];
 
-    // rotate every 4 seconds
     this.intervalId = setInterval(() => {
       this.currentFact = this.facts[Math.floor(Math.random() * this.facts.length)];
+      this.cdr.detectChanges(); // tells Angular: variable changed, update the UI
     }, 4000);
   }
 

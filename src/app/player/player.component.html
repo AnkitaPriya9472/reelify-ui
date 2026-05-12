@@ -1,0 +1,32 @@
+<div class="player-page">
+
+  <div class="player-section">
+    @if (selectedVideo) {
+      <h2 class="now-playing">▶ {{ selectedVideo.title }}</h2>
+    } @else {
+      <h2 class="now-playing">Pick a video to watch 🎬</h2>
+    }
+    <video #videoPlayer controls class="video-player"></video>
+  </div>
+
+  <div class="video-list">
+    <h3 class="list-title">All Videos</h3>
+    @for (video of videos; track video.videoId) {
+      <mat-card class="video-card"
+                (click)="playVideo(video)"
+                [class.active]="selectedVideo?.videoId === video.videoId">
+        <mat-card-content>
+          <span class="card-icon">🎥</span>
+          <div class="card-info">
+            <p class="card-title">{{ video.title }}</p>
+            <p class="card-id">{{ video.videoId.slice(0, 8) }}...</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+    @if (videos.length === 0) {
+      <p class="no-videos">No videos yet. Upload some! 🚀</p>
+    }
+  </div>
+
+</div>
